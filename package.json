@@ -1,0 +1,12 @@
+{
+  "name": "one-chair",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/app.test.js",
+    "load": "node test/load.js"
+  }
+}

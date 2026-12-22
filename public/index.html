@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Chair</title>
+<meta name="description" content="There is one chair on the internet. Only one person can sit in it.">
+<meta property="og:title" content="One Chair">
+<meta property="og:description" content="Only one person can sit in it. Someone probably is.">
+<meta property="og:image" content="{{ORIGIN}}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f0e8">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <section class="room" id="room">
+    <header>
+      <h1>One Chair</h1>
+      <p id="online">Opening the door</p>
+    </header>
+
+    <div class="stage">
+      <svg id="chair" viewBox="0 0 400 480" role="img" aria-label="A red plastic chair">
+        <ellipse class="shadow" cx="200" cy="452" rx="150" ry="12"/>
+        <g class="chairback">
+          <path d="M112 40 Q200 14 288 40 L276 262 H124 Z"/>
+          <g class="slots"><path d="M158 74 l6 150"/><path d="M186 68 l2 156"/><path d="M214 68 l-2 156"/><path d="M242 74 l-6 150"/></g>
+          <path d="M92 292 L108 292 L94 450 L74 450 Z"/><path d="M308 292 L292 292 L306 450 L326 450 Z"/>
+          <path d="M80 176 h26 v100 h-20 Z M320 176 h-26 v100 h20 Z"/>
+        </g>
+        <path class="seat" id="seatfront" d="M84 262 H316 L324 296 H76 Z"/>
+        <g id="person">
+          <circle cx="200" cy="58" r="36"/>
+          <path d="M146 142 Q150 104 200 104 Q250 104 254 142 L250 268 H150 Z"/>
+          <path class="arms" d="M160 134 L112 186 L95 178 M240 134 L288 186 L305 178"/>
+          <path d="M126 300 H178 L170 436 H130 Z M222 300 H274 L270 436 H230 Z"/>
+          <path d="M112 432 H172 V452 H104 Q102 438 112 432 Z M228 432 H288 Q298 438 296 452 H228 Z"/>
+          <rect class="lap" x="120" y="240" width="66" height="78" rx="20"/><rect class="lap" x="214" y="240" width="66" height="78" rx="20"/>
+          <g class="bib"><rect x="156" y="146" width="88" height="48"/><text id="bib" x="200" y="180" text-anchor="middle"></text></g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="panel">
+      <p id="who">&nbsp;</p>
+      <p id="timer" role="timer">0:00</p>
+      <button id="sit" disabled>Sit</button>
+      <p id="note" aria-live="polite">&nbsp;</p>
+    </div>
+  </section>
+
+  <section class="below">
+    <div>
+      <h2>Longest sittings</h2>
+      <ol id="records" class="list"></ol>
+    </div>
+    <div>
+      <h2>Last to leave</h2>
+      <ul id="recent" class="list"></ul>
+    </div>
+    <div class="house">
+      <h2>House rules</h2>
+      <ul class="rules">
+        <li>There is one chair.</li>
+        <li>You get 10 seconds before anyone can take it.</li>
+        <li>After that, anyone can.</li>
+        <li>Close the page and you lose the chair.</li>
+      </ul>
+      <p id="totals"></p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>$ONECHAIR</strong> <span id="ca"></span> <button id="copy" class="plain" hidden>Copy</button></p>
+    <p>The coin is a joke with a chair attached. It gives you no rights, no income and no extra time in the seat. It may go to zero. <a id="xlink" hidden rel="noopener">Follow on X</a></p>
+  </footer>
+</main>
+
+<dialog id="cert" aria-label="Sitting certificate">
+  <canvas id="card" width="1200" height="675"></canvas>
+  <div class="actions">
+    <button id="post">Post on X</button>
+    <button id="save" class="plain">Save image</button>
+    <button id="close" class="plain">Close</button>
+  </div>
+</dialog>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
