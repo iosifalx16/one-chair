@@ -6,7 +6,7 @@ const { server, close } = createApp({
   publicUrl: e.PUBLIC_URL || '',
   contract: (e.CONTRACT || '').trim(),
   xUrl: (e.X_URL || '').trim(),
-  trustProxy: e.TRUST_PROXY === '1',
+  clientIpHeader: (e.CLIENT_IP_HEADER || '').trim(),
 });
 const port = Number(e.PORT || 3000);
 server.listen(port, () => console.log(`One Chair is open on port ${port}`));

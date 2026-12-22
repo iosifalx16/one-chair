@@ -64,6 +64,16 @@ test('one network is limited, and a faked forwarded address does not help', asyn
   await visitor(base);
   await assert.rejects(visitor(base), /503/);
 });
+test('the host address header separates visitors, but only when configured', async (t) => {
+  const { base } = await room(t, { clientIpHeader: 'X-Real-IP' });
+  const seen = (h) => fetch(base + '/healthz', { headers: h }).then((r) => r.json()).then((r) => r.yourAddress);
+  assert.equal(await seen({ 'x-real-ip': '203.0.113.7' }), '203.0.113.7');
+  assert.equal(await seen({ 'x-real-ip': '2001:db8:1:2:3:4:5:6' }), '2001:db8:1:2');
+  assert.equal(await seen({ 'x-forwarded-for': '203.0.113.7' }), '127.0.0.1');
+  const plain = await room(t);
+  const r = await (await fetch(plain.base + '/healthz', { headers: { 'x-real-ip': '203.0.113.7' } })).json();
+  assert.equal(r.yourAddress, '127.0.0.1');
+});
 test('simultaneous grabs give exactly one winner', async (t) => {
   const { base } = await room(t, { sitsPerMinute: 1000 });
   const v = await Promise.all(Array.from({ length: 20 }, () => visitor(base)));

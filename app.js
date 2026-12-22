@@ -13,7 +13,7 @@ export function createApp(options = {}) {
     publicUrl: '',
     contract: '',
     xUrl: '',
-    trustProxy: false,
+    clientIpHeader: '',    // header the host sets with the visitor's address, e.g. x-real-ip
     protectMs: 10_000,     // nobody can take the chair this soon after you sit
     cooldownMs: 5_000,     // wait after losing the chair before sitting again
     graceMs: 6_000,        // a dropped connection keeps the chair this long
@@ -104,8 +104,9 @@ export function createApp(options = {}) {
   }
   function ipOf(req) {
     let ip = req.socket.remoteAddress || '';
-    // The last entry is the one our own proxy added; earlier ones can be faked.
-    if (cfg.trustProxy && req.headers['x-forwarded-for']) ip = String(req.headers['x-forwarded-for']).split(',').pop().trim();
+    // Only use a header the host itself overwrites, otherwise visitors can fake it.
+    const given = cfg.clientIpHeader && req.headers[cfg.clientIpHeader.toLowerCase()];
+    if (given) ip = String(given).trim();
     ip = ip.replace(/^::ffff:/, '');
     return ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip; // one IPv6 home = one address
   }

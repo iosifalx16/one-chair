@@ -21,7 +21,7 @@ Use any host that runs a Dockerfile or a Node app **all the time**. It must be:
 | Setting | Value |
 |---|---|
 | `PUBLIC_URL` | `https://yourdomain.com` (needed for link previews) |
-| `TRUST_PROXY` | `1` if the host puts a proxy in front, which most do |
+| `CLIENT_IP_HEADER` | Railway: `x-real-ip`. Render: `cf-connecting-ip`. Fly.io: `fly-client-ip` |
 | `DATA_DIR` | `/data` (already set in the Dockerfile) |
 | `X_URL` | Your X profile link (optional) |
 | `CONTRACT` | Leave empty until the coin exists, then paste the address and restart |
@@ -30,8 +30,9 @@ Use any host that runs a Dockerfile or a Node app **all the time**. It must be:
 
 Open `/healthz` on the live site from your phone on mobile data. `yourAddress` must
 match your phone's public IP (for IPv6, the first four groups). If it shows the host's
-address instead, everyone counts as one visitor and **the site stops at 60 people**.
-Don't put Cloudflare's orange-cloud proxy in front, for the same reason.
+address instead, `CLIENT_IP_HEADER` is wrong, everyone counts as one visitor and
+**the site stops at 60 people**. If you use Cloudflare for your domain, set the record to
+"DNS only" (grey cloud), then check again.
 
 ## Launch day
 
